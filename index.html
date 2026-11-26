@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levantamento Diagnóstico dos Quartéis — CBMCE (demonstração)</title>
+<meta name="description" content="Demonstração do sistema do Levantamento Diagnóstico dos Quartéis do CBMCE: Painel Admin, Formulário 1 e Formulário 2.">
+<style>
+:root{--navy:#17324d;--red:#b3141b;--ink:#18202b;--mute:#5d6878;--line:#dde2e8;--bg:#f2f4f7;--card:#fff;--warn:#fff4d6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--red)}
+.in{max-width:980px;margin:0 auto;padding:22px 18px}
+header h1{margin:0;font-size:24px;line-height:1.25}
+header p{margin:6px 0 0;opacity:.8;font-size:15px}
+.aviso{background:var(--warn);border-bottom:1px solid #e9c46a;color:#5c4400;font-size:14.5px}
+.aviso .in{padding:10px 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:22px 0}
+a.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .12s,box-shadow .12s}
+a.card:hover,a.card:focus{transform:translateY(-2px);box-shadow:0 8px 22px rgba(23,50,77,.12);outline:none}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--navy);border-radius:999px;padding:3px 10px}
+.card.f1 .tag{background:#1f4fd1}.card.f2 .tag{background:var(--red)}
+.card h2{margin:4px 0 0;font-size:20px}
+.card p{margin:0;color:var(--mute);font-size:14.5px}
+.card .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--navy)}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+section.box h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
+ol,ul{margin:6px 0;padding-left:22px}li{margin:5px 0}
+.small{font-size:13.5px;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:10px 18px 30px}
+code{background:#eef1f5;padding:1px 5px;border-radius:5px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Levantamento Diagnóstico dos Quartéis — CBMCE</h1>
+  <p>Demonstração do sistema: Painel Admin, Formulário 1 (unidade) e Formulário 2 (comissão avaliadora)</p>
+</div></header>
+<div class="aviso"><div class="in"><b>Versão de demonstração.</b> Os quartéis são fictícios. O que você preencher fica guardado só no seu aparelho: nada é enviado para a internet.</div></div>
+
+<main class="in">
+  <div class="cards">
+    <a class="card adm" href="admin.html"><span class="tag">Departamento</span><h2>Painel Admin</h2><p>Recebe as respostas, mostra o quadro dos quartéis, dashboard, alertas automáticos, Painel MQD, confronto F1 × F2, parâmetros e o guia do gestor.</p><span class="go">Abrir o Painel Admin →</span></a>
+    <a class="card f1" href="f1.html"><span class="tag">Unidade</span><h2>Formulário 1</h2><p>Preenchido pelo comandante do quartel: identificação, efetivo, infraestrutura, equipamentos, intendência, operacionalidade e demandas.</p><span class="go">Abrir o Formulário 1 →</span></a>
+    <a class="card f2" href="f2.html"><span class="tag">Comissão</span><h2>Formulário 2</h2><p>Preenchido pela comissão na visita: conferência do efetivo, vistoria, auditoria de equipamentos, simulado de alarme e parecer.</p><span class="go">Abrir o Formulário 2 →</span></a>
+  </div>
+
+  <section class="box"><h3>Como avaliar em 5 minutos</h3>
+    <ol>
+      <li><b>Painel Admin:</b> abra o quartel <b>EX-001</b> no Quadro dos quartéis e veja a Visão geral (alertas), o Painel MQD e o Confronto F1 × F2.</li>
+      <li><b>Formulário 1:</b> toque em <b>Carregar exemplo</b> (faixa amarela no topo) para ver um formulário preenchido, ou comece do zero com um código qualquer.</li>
+      <li><b>Formulário 2:</b> toque em <b>Carregar exemplo</b> e veja o simulado, a auditoria e as sugestões automáticas do parecer.</li>
+      <li><b>Envio:</b> em <b>Revisar e enviar</b>, use <b>Compartilhar</b> (WhatsApp) ou <b>Copiar resposta</b> e mande para quem está com o Painel Admin.</li>
+      <li><b>Recebimento:</b> no Painel Admin, use <b>Receber respostas F1/F2…</b> (arquivo) ou <b>Colar resposta</b> (texto).</li>
+    </ol>
+    <p class="small">Cada página tem o botão <b>Roteiro de avaliação</b> com o passo a passo completo do seu papel.</p>
+  </section>
+
+  <section class="box"><h3>Respostas de exemplo (para testar o recebimento no Admin)</h3>
+    <ul>
+      <li><a href="exemplos/F1_EX-101_exemplo.json" download>F1_EX-101_exemplo.json</a> — resposta do Formulário 1 do quartel fictício EX-101</li>
+      <li><a href="exemplos/F2_EX-101_exemplo.json" download>F2_EX-101_exemplo.json</a> — inspeção (Formulário 2) do mesmo quartel</li>
+    </ul>
+    <p class="small">Baixe os dois e, no Painel Admin, use <b>Receber respostas F1/F2…</b>: o quartel EX-101 aparece no Quadro com F1 e F2.</p>
+  </section>
+
+  <section class="box"><h3>Sobre esta demonstração</h3>
+    <ul>
+      <li>Os dados ficam no navegador de cada aparelho. Para recomeçar, no Painel Admin vá em <b>Dados e backup → Apagar todos os dados</b>.</li>
+      <li>Nesta fase as respostas passam de um aparelho para outro por arquivo ou texto. Na versão definitiva (Google), elas chegarão direto na planilha, sem troca de arquivos.</li>
+      <li>Os cálculos (MQD, alertas e sugestões) são regras fixas e transparentes, sem inteligência artificial, descritas no Guia do gestor.</li>
+    </ul>
+  </section>
+</main>
+<footer>Corpo de Bombeiros Militar do Ceará · Levantamento Diagnóstico dos Quartéis · versão de demonstração (formulário v7)</footer>
+</body>
+</html>
