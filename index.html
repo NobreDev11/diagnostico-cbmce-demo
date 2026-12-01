@@ -433,13 +433,13 @@ p.long{margin:0 0 6px;white-space:pre-wrap;font-size:14.5px}
  ],
  "comoUsar": {
   "F1": [
-   "Abra a sua companhia (a identificação já vem do SABM) e preencha as seções A a G na ordem do índice; o percentual de cada seção aparece no índice.",
+   "Entre com a sua unidade — você vê somente o seu próprio F1 (a identificação já vem do SABM) — e preencha as seções A a G na ordem do índice; o percentual de cada seção aparece no índice.",
    "Os ícones “i” explicam cada campo. Tudo é salvo automaticamente, e o departamento acompanha o seu percentual.",
    "Em “Concluir e enviar”, confira as seções, marque a declaração de responsabilidade e conclua: o F1 segue automaticamente para o batalhão e fica bloqueado.",
    "Se precisar corrigir depois de concluir, use “Reabrir o F1” (antes da visita da comissão). Se já estiver homologado, o batalhão terá de validar de novo."
   ],
   "VB": [
-   "Os F1 concluídos pelas unidades aparecem automaticamente em “Quartéis para validar”.",
+   "Entre com o seu batalhão: você vê somente as companhias subordinadas; os F1 concluídos aparecem automaticamente em “Quartéis para validar”.",
    "Revise as seções A a G. Se tudo estiver correto, vá direto a “Homologar” (homologação simplificada).",
    "Para corrigir um valor, altere o campo: o sistema pede a justificativa e registra antes, depois, responsável e data. Os campos alterados ficam destacados.",
    "Uma alteração pode ser desfeita no Histórico; o desfazimento também fica registrado.",
@@ -462,10 +462,10 @@ p.long{margin:0 0 6px;white-space:pre-wrap;font-size:14.5px}
  },
  "roteiro": {
   "integrado": [
-   "Neste protótipo, o seletor “Perfil” no topo simula quem está usando o sistema. Os dados passam de uma etapa para a outra automaticamente.",
+   "Neste protótipo, os seletores “Perfil” e “Acesso” no topo simulam o login: cada unidade vê só o seu F1 e cada batalhão só as suas companhias. Os dados passam de uma etapa para a outra automaticamente.",
    "Perfil Departamento: veja o Quadro dos quartéis — as 41 companhias do SABM e três exemplos: EX-001 (concluído), EX-002 (F1 em preenchimento) e EX-003 (aguardando o batalhão). Use o filtro de comando e de batalhão. Abra o EX-001: etapas, percentuais, linha do tempo e histórico de alterações.",
-   "Perfil Unidade: abra o EX-002, preencha alguns campos e volte ao Departamento — o percentual já mudou. Em “Concluir e enviar”, marque a declaração e conclua.",
-   "Perfil Batalhão: o EX-002 (e o EX-003) aparecem para validar. Altere um valor, escreva a justificativa e homologue.",
+   "Perfil Unidade: em Acesso, escolha EX-002; abra o formulário, preencha alguns campos e volte ao Departamento — o percentual já mudou. Em “Concluir e enviar”, marque a declaração e conclua.",
+   "Perfil Batalhão: em Acesso, escolha “2º BBM (exemplo)”; o EX-002 aparece para validar. Altere um valor, escreva a justificativa e homologue.",
    "Perfil Comissão: abra o quartel homologado, registre a visita, valide os itens (Confere / Não confere / Não verificado) e conclua.",
    "Volte ao Departamento e acompanhe o quartel concluído. Em Dados e backup, “Restaurar os quartéis de exemplo” recomeça a demonstração."
   ]
@@ -735,8 +735,11 @@ function sampleUnits() {
 
 /* ---------------- perfis e acesso ---------------- */
 const ROLES = {admin: 'Departamento — Painel Admin', F1: 'Unidade — comandante do quartel', VB: 'Batalhão — validação do F1', F2: 'Comissão avaliadora — F2 in loco'};
-const HOMELAB = {F1: 'Quartéis', VB: 'Quartéis para validar', F2: 'Quartéis para inspecionar'};
+const HOMELAB = {F1: 'Minha unidade', VB: 'Quartéis para validar', F2: 'Quartéis para inspecionar'};
+const ident = () => (S.ident = S.ident || {});
 function access(u, r) {
+  if (r === 'F1' && u.id !== ident().F1) return {ok: false, msg: 'Outra unidade'};
+  if (r === 'VB' && u.data['f1a.batalhao'] !== ident().VB) return {ok: false, msg: 'Outro batalhão'};
   if (r === 'VB' && !u.f1.final) return {ok: false, msg: 'Aguarda o F1 concluído pela unidade'};
   if (r === 'F2' && !u.vb.gen) return {ok: false, msg: 'Aguarda a homologação do batalhão'};
   return {ok: true};
@@ -838,25 +841,47 @@ function addUnit() {
 
 /* ---------------- página inicial de cada perfil ---------------- */
 let homeF = {com: '', bat: ''};
+function identOpts(k) {
+  const grp = {}; S.units.forEach(u => { const g = [u.data['f1a.comando'], u.data['f1a.batalhao']].filter(Boolean).join(' · ') || 'Sem batalhão'; (grp[g] = grp[g] || []).push(u); });
+  if (k === 'F1') return Object.entries(grp).map(([g, us]) => `<optgroup label="${esc(g)}">${us.map(u => `<option value="${u.id}" ${ident().F1 === u.id ? 'selected' : ''}>${esc((u.data['f1a.sigla'] || u.data['f1a.codigo'] || '') + ' — ' + (u.data['f1a.unidade'] || ''))}</option>`).join('')}</optgroup>`).join('');
+  const bats = [...new Set(S.units.map(u => u.data['f1a.batalhao']).filter(Boolean))];
+  return bats.map(b => `<option ${ident().VB === b ? 'selected' : ''}>${esc(b)}</option>`).join('');
+}
+function setIdent(k, v) { ident()[k] = v; persist(); const t = 'inicio'; if (location.hash.slice(1) === t) route(); else location.hash = t; }
+function identBar() {
+  let box = $('#identBox');
+  if (!box) { box = document.createElement('label'); box.id = 'identBox'; box.className = 'rolesel'; box.innerHTML = '<span id="identLab"></span><select id="identSel"></select>'; $('#roleSel').closest('label').after(box); $('#identSel').onchange = e => setIdent(FORM, e.target.value); }
+  if (FORM !== 'F1' && FORM !== 'VB') { box.hidden = true; return; }
+  box.hidden = false; $('#identLab').textContent = FORM === 'F1' ? 'Acesso: unidade' : 'Acesso: batalhão';
+  $('#identSel').innerHTML = `<option value="">${FORM === 'F1' ? 'Escolha a sua unidade…' : 'Escolha o seu batalhão…'}</option>` + identOpts(FORM);
+}
 function renderHome() {
-  const k = FORM, on = {F1: 0, VB: 1, F2: 2}[k];
-  const rows = S.units.filter(u => (!homeF.com || u.data['f1a.comando'] === homeF.com) && (!homeF.bat || u.data['f1a.batalhao'] === homeF.bat)).map(u => ({u, e: etapas(u), a: access(u, k)}));
+  const k = FORM, on = {F1: 0, VB: 1, F2: 2}[k], idv = k === 'F2' ? null : ident()[k];
+  identBar();
+  const head = `<div class="uhead"><div><h1>${esc({F1: 'Formulário 1 — Diagnóstico da unidade', VB: 'Validação do Batalhão — homologação do F1', F2: 'Formulário 2 — Validação in loco do F1'}[k])}</h1><p>${esc(GUIDE.etapas[k].replace(/^\d\.\s*/, ''))}</p></div></div>`;
+  const como = `<section class="sec"><h2>Como funciona</h2><div class="blk intro">${flowHTML(on)}${ol(GUIDE.comoUsar[k])}</div>${respHTML()}<div class="blk"><h3>Instruções gerais de preenchimento</h3>${ol(GUIDE.instrucoes)}</div><div class="blk lgpd"><h3>Proteção de dados (LGPD)</h3><p>Informe somente quantidades nos campos sobre afastamentos e saúde, nunca nomes.</p></div></section>`;
+  if (k !== 'F2' && !(k === 'F1' ? S.units.some(u => u.id === idv) : idv)) {
+    app.innerHTML = `${head}<section class="sec"><h2>Acesso</h2><div class="blk"><p class="note" style="margin-top:0">${k === 'F1' ? 'Cada unidade vê e preenche somente o seu próprio Formulário 1.' : 'Cada batalhão vê somente as companhias subordinadas a ele.'} No sistema definitivo, isso vem do login; neste protótipo, escolha abaixo (ou no topo, em “Acesso”).</p>
+      <div class="f"><label for="identSel2">${k === 'F1' ? 'Sua unidade' : 'Seu batalhão'}</label><select id="identSel2"><option value="">Escolha…</option>${identOpts(k)}</select></div></div></section>${como}`;
+    $('#identSel2').onchange = e => { if (e.target.value) setIdent(k, e.target.value); };
+    return;
+  }
+  const base = k === 'F1' ? S.units.filter(u => u.id === idv) : k === 'VB' ? S.units.filter(u => u.data['f1a.batalhao'] === idv) : S.units.filter(u => (!homeF.com || u.data['f1a.comando'] === homeF.com) && (!homeF.bat || u.data['f1a.batalhao'] === homeF.bat));
+  const rows = base.map(u => ({u, e: etapas(u), a: access(u, k)}));
   const coms = [...new Set(S.units.map(u => u.data['f1a.comando']).filter(Boolean))], bats = [...new Set(S.units.filter(u => !homeF.com || u.data['f1a.comando'] === homeF.com).map(u => u.data['f1a.batalhao']).filter(Boolean))];
   const pend = r => r.a.ok && (k === 'F1' ? !r.u.f1.final : k === 'VB' ? !r.u.vb.gen : !r.u.f2.final);
   rows.sort((x, y) => (pend(y) - pend(x)) || (y.a.ok - x.a.ok));
   const st = r => k === 'F1' ? r.e.s1 : k === 'VB' ? r.e.s2 : r.e.s3;
   const act = r => !pend(r) ? 'Abrir' : k === 'F1' ? (r.u.f1.iniciado ? 'Continuar' : 'Começar') : k === 'VB' ? 'Validar' : (r.u.f2.iniciado ? 'Continuar' : 'Iniciar inspeção');
-  const nota = {F1: 'Nesta demonstração, escolha o quartel. No sistema definitivo, cada comandante entra com o seu acesso e vê somente o seu quartel.', VB: 'Os F1 concluídos pelas unidades aparecem aqui automaticamente. Escolha o seu batalhão para ver só as companhias dele; no sistema definitivo, o acesso já mostra só a sua área.', F2: 'Os F1 homologados pelos batalhões aparecem aqui automaticamente. No sistema definitivo, cada comissão vê só os quartéis que vai inspecionar.'}[k];
-  app.innerHTML = `<div class="uhead"><div><h1>${esc({F1: 'Formulário 1 — Diagnóstico da unidade', VB: 'Validação do Batalhão — homologação do F1', F2: 'Formulário 2 — Validação in loco do F1'}[k])}</h1><p>${esc(GUIDE.etapas[k].replace(/^\d\.\s*/, ''))}</p></div></div>
-  <section class="sec"><h2>${esc(HOMELAB[k])}</h2><div class="blk"><p class="note" style="margin-top:0">${esc(nota)}</p>
-  <div class="tools"><select id="hc" aria-label="Comando"><option value="">Todos os comandos</option>${coms.map(b => `<option ${homeF.com === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select><select id="hb" aria-label="Batalhão"><option value="">${k === 'VB' ? 'Escolha o seu batalhão' : 'Todos os batalhões'}</option>${bats.map(b => `<option ${homeF.bat === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select><span class="pct">${rows.length} quartel(is)</span></div>
+  const nota = {F1: 'Você vê somente o Formulário 1 da sua unidade.', VB: `Companhias do ${idv}. Os F1 aparecem para validar assim que cada unidade conclui.`, F2: 'Os F1 homologados pelos batalhões aparecem aqui automaticamente. No sistema definitivo, cada comissão vê só os quartéis que vai inspecionar.'}[k];
+  app.innerHTML = `${head}
+  <section class="sec"><h2>${esc(k === 'F1' ? 'Sua unidade' : k === 'VB' ? HOMELAB[k] + ' — ' + idv : HOMELAB[k])}</h2><div class="blk"><p class="note" style="margin-top:0">${esc(nota)}</p>
+  ${k === 'F2' ? `<div class="tools"><select id="hc" aria-label="Comando"><option value="">Todos os comandos</option>${coms.map(b => `<option ${homeF.com === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select><select id="hb" aria-label="Batalhão"><option value="">Todos os batalhões</option>${bats.map(b => `<option ${homeF.bat === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select><span class="pct">${rows.length} quartel(is)</span></div>` : ''}
   <div class="scroll"><table class="stack"><thead><tr><th>Sigla</th><th>Unidade</th><th>Situação</th><th></th></tr></thead><tbody>
   ${rows.map(r => { const d = r.u.data, s = st(r), pb = k === 'F1' && r.u.f1.iniciado && !r.u.f1.final ? bar(r.e.p1, false) : k === 'F2' && r.u.f2.iniciado && !r.u.f2.final ? bar(r.e.p2, false) : '';
-    return `<tr class="${r.a.ok ? '' : 'dim'}"><td><b>${esc(d['f1a.sigla'] || d['f1a.codigo'] || '—')}</b></td><td>${esc(d['f1a.unidade'] || '(sem nome)')}<br><span class="pct">${esc([d['f1a.comando'], d['f1a.batalhao']].filter(Boolean).join(' · '))}</span></td><td style="min-width:150px">${pb}<span class="tag ${r.a.ok ? tagC(s.c) : ''}">${esc(r.a.ok ? s.t : r.a.msg)}</span></td><td>${r.a.ok ? `<a class="btn sm ${pend(r) ? 'red' : ''}" href="#u-${r.u.id}-${defSec(r.u)}">${act(r)}</a>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="4" class="pct">Nenhum quartel cadastrado.</td></tr>'}
-  </tbody></table></div></div></section>
-  <section class="sec"><h2>Como funciona</h2><div class="blk intro">${flowHTML(on)}${ol(GUIDE.comoUsar[k])}</div>${respHTML()}<div class="blk"><h3>Instruções gerais de preenchimento</h3>${ol(GUIDE.instrucoes)}</div><div class="blk lgpd"><h3>Proteção de dados (LGPD)</h3><p>Informe somente quantidades nos campos sobre afastamentos e saúde, nunca nomes.</p></div></section>`;
-  $('#hc').onchange = e => { homeF.com = e.target.value; homeF.bat = ''; renderHome(); };
-  $('#hb').onchange = e => { homeF.bat = e.target.value; renderHome(); };
+    return `<tr class="${r.a.ok ? '' : 'dim'}"><td><b>${esc(d['f1a.sigla'] || d['f1a.codigo'] || '—')}</b></td><td>${esc(d['f1a.unidade'] || '(sem nome)')}<br><span class="pct">${esc([d['f1a.comando'], d['f1a.batalhao']].filter(Boolean).join(' · '))}</span></td><td style="min-width:150px">${pb}<span class="tag ${r.a.ok ? tagC(s.c) : ''}">${esc(r.a.ok ? s.t : r.a.msg)}</span></td><td>${r.a.ok ? `<a class="btn sm ${pend(r) ? 'red' : ''}" href="#u-${r.u.id}-${defSec(r.u)}">${act(r)}</a>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="4" class="pct">Nenhum quartel.</td></tr>'}
+  </tbody></table></div></div></section>${como}`;
+  if ($('#hc')) { $('#hc').onchange = e => { homeF.com = e.target.value; homeF.bat = ''; renderHome(); }; $('#hb').onchange = e => { homeF.bat = e.target.value; renderHome(); }; }
 }
 
 /* ---------------- campos ---------------- */
@@ -1250,7 +1275,7 @@ function setRole(r) {
   $('#brandS').textContent = 'CBMCE · ' + ROLES[r];
   $('#nav').innerHTML = FORM ? `<a href="#inicio" data-v="inicio">${esc(HOMELAB[FORM])}</a><a href="#guia" data-v="guia">Guia</a>`
     : '<a href="#painel" data-v="painel">Quadro dos quartéis</a><a href="#listas" data-v="listas">Listas oficiais</a><a href="#guia" data-v="guia">Guia do gestor</a><a href="#dados" data-v="dados">Dados e backup</a>';
-  $('#roleSel').value = r;
+  $('#roleSel').value = r; identBar();
   document.title = (FORM ? FN[FORM] : 'Painel Admin') + ' — Diagnóstico CBMCE';
 }
 function syncCad(s) {
