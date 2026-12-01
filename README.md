@@ -7,17 +7,20 @@ Versão de demonstração do sistema do Levantamento Diagnóstico dos Quartéis 
 | Página | Para quem | Arquivo |
 |---|---|---|
 | Página inicial | Todos | `index.html` |
-| Painel Admin | Departamento responsável | `admin.html` |
-| Formulário 1 | Comandante da unidade | `f1.html` |
-| Formulário 2 | Comissão avaliadora (visita) | `f2.html` |
+| 1. Formulário 1 | Comandante da unidade | `f1.html` |
+| 2. Validação do Batalhão | Comandante do batalhão (ou oficial designado) | `vb.html` |
+| 3. Formulário 2 | Comissão avaliadora — validação in loco do F1 | `f2.html` |
+| 4. Painel Admin | Departamento responsável — acompanhamento | `admin.html` |
+
+Versão v8: somente os formulários (as estatísticas serão acrescentadas depois).
 
 ## Como funciona nesta demonstração
 
 - As páginas são arquivos HTML independentes, sem servidor.
 - O que cada pessoa preenche fica guardado **somente no navegador do próprio aparelho**. Nada é gravado neste repositório.
 - Os quartéis exibidos (EX-001 a EX-003 e EX-101) são **fictícios**.
-- As respostas passam do Formulário 1 e do Formulário 2 para o Painel Admin por arquivo (`.json`) ou texto, pelo botão *Compartilhar* / *Copiar resposta* e por *Receber respostas* / *Colar resposta* no Admin.
-- A pasta `exemplos/` traz duas respostas prontas (F1 e F2 do quartel EX-101) para testar o recebimento no Admin.
+- Os arquivos (`F1_*.json`, `VB_*.json`, `F2_*.json`) passam de uma etapa para outra pelos botões *Compartilhar* / *Copiar*, e chegam ao Admin por *Receber arquivos* / *Colar resposta*.
+- A pasta `exemplos/` traz os três arquivos do quartel EX-101 (F1, VB e F2) para testar o fluxo.
 
 ## Publicação (GitHub Pages)
 

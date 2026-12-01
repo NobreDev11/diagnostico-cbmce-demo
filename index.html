@@ -19,7 +19,7 @@ header p{margin:6px 0 0;opacity:.8;font-size:15px}
 a.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .12s,box-shadow .12s}
 a.card:hover,a.card:focus{transform:translateY(-2px);box-shadow:0 8px 22px rgba(23,50,77,.12);outline:none}
 .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--navy);border-radius:999px;padding:3px 10px}
-.card.f1 .tag{background:#1f4fd1}.card.f2 .tag{background:var(--red)}
+.card.f1 .tag{background:#1f4fd1}.card.vb .tag{background:#6b4fa0}.card.f2 .tag{background:var(--red)}
 .card h2{margin:4px 0 0;font-size:20px}
 .card p{margin:0;color:var(--mute);font-size:14.5px}
 .card .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--navy)}
@@ -34,44 +34,46 @@ code{background:#eef1f5;padding:1px 5px;border-radius:5px;font-size:13px}
 <body>
 <header><div class="in">
   <h1>Levantamento Diagnóstico dos Quartéis — CBMCE</h1>
-  <p>Demonstração do sistema: Painel Admin, Formulário 1 (unidade) e Formulário 2 (comissão avaliadora)</p>
+  <p>Demonstração do fluxo em quatro etapas: Formulário 1 (unidade) → Validação do Batalhão → Formulário 2 (validação in loco) → Painel Admin.</p>
 </div></header>
 <div class="aviso"><div class="in"><b>Versão de demonstração.</b> Os quartéis são fictícios. O que você preencher fica guardado só no seu aparelho: nada é enviado para a internet.</div></div>
 
 <main class="in">
   <div class="cards">
-    <a class="card adm" href="admin.html"><span class="tag">Departamento</span><h2>Painel Admin</h2><p>Recebe as respostas, mostra o quadro dos quartéis, dashboard, alertas automáticos, Painel MQD, confronto F1 × F2, parâmetros e o guia do gestor.</p><span class="go">Abrir o Painel Admin →</span></a>
-    <a class="card f1" href="f1.html"><span class="tag">Unidade</span><h2>Formulário 1</h2><p>Preenchido pelo comandante do quartel: identificação, efetivo, infraestrutura, equipamentos, intendência, operacionalidade e demandas.</p><span class="go">Abrir o Formulário 1 →</span></a>
-    <a class="card f2" href="f2.html"><span class="tag">Comissão</span><h2>Formulário 2</h2><p>Preenchido pela comissão na visita: conferência do efetivo, vistoria, auditoria de equipamentos, simulado de alarme e parecer.</p><span class="go">Abrir o Formulário 2 →</span></a>
+    <a class="card f1" href="f1.html"><span class="tag">1 · Unidade</span><h2>Formulário 1</h2><p>O comandante do quartel preenche o diagnóstico. Pode enviar o andamento a qualquer momento e, ao concluir, envia com a declaração de responsabilidade.</p><span class="go">Abrir o Formulário 1 →</span></a>
+    <a class="card vb" href="vb.html"><span class="tag">2 · Batalhão</span><h2>Validação do Batalhão</h2><p>O batalhão confere o F1 e homologa: sem alterações ou com alterações justificadas, registradas em histórico para auditoria.</p><span class="go">Abrir a Validação →</span></a>
+    <a class="card f2" href="f2.html"><span class="tag">3 · Comissão</span><h2>Formulário 2</h2><p>A comissão valida in loco, item a item, o F1 homologado: Confere, Não confere (com o valor encontrado) ou Não verificado.</p><span class="go">Abrir o Formulário 2 →</span></a>
+    <a class="card adm" href="admin.html"><span class="tag">4 · Departamento</span><h2>Painel Admin</h2><p>Acompanha toda a movimentação: etapa e percentual de cada quartel, homologações, alterações do batalhão e resultado da validação.</p><span class="go">Abrir o Painel Admin →</span></a>
   </div>
 
   <section class="box"><h3>Como avaliar em 5 minutos</h3>
     <ol>
-      <li><b>Painel Admin:</b> abra o quartel <b>EX-001</b> no Quadro dos quartéis e veja a Visão geral (alertas), o Painel MQD e o Confronto F1 × F2.</li>
-      <li><b>Formulário 1:</b> toque em <b>Carregar exemplo</b> (faixa amarela no topo) para ver um formulário preenchido, ou comece do zero com um código qualquer.</li>
-      <li><b>Formulário 2:</b> toque em <b>Carregar exemplo</b> e veja o simulado, a auditoria e as sugestões automáticas do parecer.</li>
-      <li><b>Envio:</b> em <b>Revisar e enviar</b>, use <b>Compartilhar</b> (WhatsApp) ou <b>Copiar resposta</b> e mande para quem está com o Painel Admin.</li>
-      <li><b>Recebimento:</b> no Painel Admin, use <b>Receber respostas F1/F2…</b> (arquivo) ou <b>Colar resposta</b> (texto).</li>
+      <li><b>Formulário 1:</b> toque em <b>Carregar exemplo</b> (faixa amarela) e veja o formulário preenchido. Em <b>Revisar e enviar</b>, gere o andamento (parcial) ou, marcando a declaração, o formulário concluído.</li>
+      <li><b>Validação do Batalhão:</b> toque em <b>Carregar exemplo</b>, altere um valor (por exemplo, a prontidão na seção B) e escreva a justificativa. Veja o <b>Histórico</b> e, em <b>Homologar e enviar</b>, gere o arquivo homologado.</li>
+      <li><b>Formulário 2:</b> toque em <b>Carregar exemplo</b> e veja a validação item a item, os itens “alterado pelo batalhão” e o resumo no Parecer.</li>
+      <li><b>Painel Admin:</b> abra o quartel <b>EX-001</b> e veja as quatro etapas, o percentual por seção, a linha do tempo e o histórico de alterações. EX-002 e EX-003 estão em etapas anteriores.</li>
+      <li><b>Envio entre aparelhos:</b> use <b>Compartilhar</b> (WhatsApp) ou <b>Copiar</b>; quem recebe usa <b>Receber arquivos…</b> ou <b>Colar</b>.</li>
     </ol>
-    <p class="small">Cada página tem o botão <b>Roteiro de avaliação</b> com o passo a passo completo do seu papel.</p>
+    <p class="small">Cada página tem o botão <b>Roteiro</b> com o passo a passo do seu papel.</p>
   </section>
 
-  <section class="box"><h3>Respostas de exemplo (para testar o recebimento no Admin)</h3>
+  <section class="box"><h3>Arquivos de exemplo (quartel fictício EX-101)</h3>
     <ul>
-      <li><a href="exemplos/F1_EX-101_exemplo.json" download>F1_EX-101_exemplo.json</a> — resposta do Formulário 1 do quartel fictício EX-101</li>
-      <li><a href="exemplos/F2_EX-101_exemplo.json" download>F2_EX-101_exemplo.json</a> — inspeção (Formulário 2) do mesmo quartel</li>
+      <li><a href="exemplos/F1_EX-101_exemplo.json" download>F1_EX-101_exemplo.json</a> — Formulário 1 concluído pela unidade (abra na Validação do Batalhão ou receba no Admin)</li>
+      <li><a href="exemplos/VB_EX-101_exemplo.json" download>VB_EX-101_exemplo.json</a> — F1 homologado pelo batalhão, com 1 alteração justificada (abra no Formulário 2 ou receba no Admin)</li>
+      <li><a href="exemplos/F2_EX-101_exemplo.json" download>F2_EX-101_exemplo.json</a> — validação in loco concluída</li>
     </ul>
-    <p class="small">Baixe os dois e, no Painel Admin, use <b>Receber respostas F1/F2…</b>: o quartel EX-101 aparece no Quadro com F1 e F2.</p>
+    <p class="small">No Painel Admin, receba os três na ordem F1 → VB → F2 e acompanhe o quartel EX-101 passar pelas etapas.</p>
   </section>
 
   <section class="box"><h3>Sobre esta demonstração</h3>
     <ul>
-      <li>Os dados ficam no navegador de cada aparelho. Para recomeçar, no Painel Admin vá em <b>Dados e backup → Apagar todos os dados</b>.</li>
-      <li>Nesta fase as respostas passam de um aparelho para outro por arquivo ou texto. Na versão definitiva (Google), elas chegarão direto na planilha, sem troca de arquivos.</li>
-      <li>Os cálculos (MQD, alertas e sugestões) são regras fixas e transparentes, sem inteligência artificial, descritas no Guia do gestor.</li>
+      <li>Versão v8: somente os formulários. As estatísticas e análises serão acrescentadas depois.</li>
+      <li>Os dados ficam no navegador de cada aparelho. Para recomeçar, no Painel Admin vá em <b>Dados e backup → Apagar</b>.</li>
+      <li>Nesta fase os arquivos passam de um aparelho para outro por WhatsApp ou e-mail. Na versão definitiva, chegarão direto na planilha.</li>
     </ul>
   </section>
 </main>
-<footer>Corpo de Bombeiros Militar do Ceará · Levantamento Diagnóstico dos Quartéis · versão de demonstração (formulário v7)</footer>
+<footer>Corpo de Bombeiros Militar do Ceará · Levantamento Diagnóstico dos Quartéis · versão de demonstração (formulários v8)</footer>
 </body>
 </html>
