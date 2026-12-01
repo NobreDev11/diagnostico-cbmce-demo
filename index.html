@@ -356,7 +356,7 @@ p.long{margin:0 0 6px;white-space:pre-wrap;font-size:14.5px}
 .vt td.dc{color:var(--ink);font-size:13.5px;max-width:340px}.vt tr.nc td{background:var(--badbg)}.vt tr.grp td{background:var(--soft);font-weight:600}
 .tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.tl li time{flex:none;color:var(--mute);font-variant-numeric:tabular-nums;min-width:118px}
 .etapa{font-size:12.5px}
-.rolesel{display:flex;align-items:center;gap:6px;color:#fff;font-size:13px;margin-left:auto}.rolesel span{opacity:.8}.rolesel select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:5px 8px;font-size:13.5px;font-weight:600;min-height:0}.rolesel select option{color:#18202b}
+.rolesel{display:flex;align-items:center;gap:6px;color:#fff;font-size:13px;margin-left:auto}.rolesel span{opacity:.8}.rolesel select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:5px 8px;font-size:13.5px;font-weight:600;min-height:0}.rolesel select option{color:#18202b}.rolesel[hidden]{display:none}
 @media(max-width:800px){.rolesel{margin-left:0;width:100%}.rolesel select{flex:1}}
 @media(max-width:800px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
@@ -463,10 +463,10 @@ p.long{margin:0 0 6px;white-space:pre-wrap;font-size:14.5px}
  "roteiro": {
   "integrado": [
    "Neste protótipo, os seletores “Perfil” e “Acesso” no topo simulam o login: cada unidade vê só o seu F1 e cada batalhão só as suas companhias. Os dados passam de uma etapa para a outra automaticamente.",
-   "Perfil Departamento: veja o Quadro dos quartéis — as 41 companhias do SABM e três exemplos: EX-001 (concluído), EX-002 (F1 em preenchimento) e EX-003 (aguardando o batalhão). Use o filtro de comando e de batalhão. Abra o EX-001: etapas, percentuais, linha do tempo e histórico de alterações.",
+   "Perfil Departamento: veja o Quadro dos quartéis — as 41 companhias do SABM e quatro exemplos: EX-001 (concluído), EX-002 (F1 em preenchimento), EX-003 (aguardando o batalhão) e EX-004 (inspeção em andamento). Use o filtro de comando e de batalhão. Abra o EX-001: etapas, percentuais, linha do tempo e histórico de alterações.",
    "Perfil Unidade: em Acesso, escolha EX-002; abra o formulário, preencha alguns campos e volte ao Departamento — o percentual já mudou. Em “Concluir e enviar”, marque a declaração e conclua.",
    "Perfil Batalhão: em Acesso, escolha “2º BBM (exemplo)”; o EX-002 aparece para validar. Altere um valor, escreva a justificativa e homologue.",
-   "Perfil Comissão: abra o quartel homologado, registre a visita, valide os itens (Confere / Não confere / Não verificado) e conclua.",
+   "Perfil Comissão: continue a inspeção em aberto do EX-004 (ou abra o quartel que você homologou), registre a visita, valide os itens (Confere / Não confere / Não verificado) e conclua.",
    "Volte ao Departamento e acompanhe o quartel concluído. Em Dados e backup, “Restaurar os quartéis de exemplo” recomeça a demonstração."
   ]
  },
@@ -729,7 +729,19 @@ function sampleUnits() {
   const c = mk('EX-003', 'Quartel Exemplo Litoral', '1º BBM (exemplo)', 'Grande Fortaleza', 'Posto avançado / Subposto');
   Object.assign(c.data, exampleF1(), {'f1a.codigo': 'EX-003', 'f1a.unidade': 'Quartel Exemplo Litoral', 'f1a.municipio': 'Caucaia', 'f1a.tipo': 'Posto avançado / Subposto'}); deriveTotal(c);
   c.f1 = {pct: 100, final: true, gen: ago(2), rec: ago(2), iniciado: ago(6), decl: 'Tenente Exemplo'}; c.log = [{at: ago(6), t: 'F1 iniciado pela unidade'}, {at: ago(2), t: 'F1 concluído e enviado ao batalhão — declaração de Tenente Exemplo'}];
-  return [a, b, c];
+  const e = mk('EX-004', 'Quartel Exemplo Serra', '3º BBM (exemplo)', 'Serra da Ibiapaba', 'Companhia');
+  Object.assign(e.data, exampleF1(), {'f1a.codigo': 'EX-004', 'f1a.sigla': 'EX-004', 'f1a.unidade': 'Quartel Exemplo Serra', 'f1a.batalhao': '3º BBM (exemplo)', 'f1a.comando': 'CBI (exemplo)', 'f1a.municipio': 'Tianguá', 'f1a.regiao': 'Serra da Ibiapaba', 'f1a.cmt_nome': 'Capitão Exemplo Serra'}); deriveTotal(e);
+  e.f1 = {pct: 100, final: true, gen: ago(10), iniciado: ago(14), decl: 'Capitão Capitão Exemplo Serra'.replace('Capitão Capitão', 'Capitão')};
+  e.vb = {gen: ago(6), decisao: 'Homologado sem alterações', resp: 'Ten-Cel Exemplo Serra — Comandante do Batalhão'};
+  Object.assign(e.data, {'f2a.data': new Date().toISOString().slice(0, 10), 'f2a.ini': '08:00', 'f2a.tipo_vis': 'Com aviso prévio', 'f2a.em_ocor': 'Não', 'f2a.av1.nome': 'Carla Mendes', 'f2a.av1.posto': 'Major', 'f2a.av1.mat': '300777', 'f2a.av1.func': 'Presidente',
+    'f2a.av2.nome': 'Diego Rocha', 'f2a.av2.posto': '1º Tenente', 'f2a.av2.mat': '300888', 'f2a.av2.func': 'Membro', 'f2a.of_nome': 'Capitão Exemplo Serra', 'f2a.of_posto': 'Capitão', 'f2a.of_func': 'Comandante'});
+  ['f1a', 'f1b'].forEach(sid => valItems(e, sid).forEach(it => { e.data['v.' + it.key + '.r'] = 'Confere'; }));
+  valItems(e, 'f1c').slice(0, 6).forEach(it => { e.data['v.' + it.key + '.r'] = 'Confere'; });
+  e.data['v.f1b.prontidao.r'] = 'Não confere'; e.data['v.f1b.prontidao.o'] = 'Escala do dia com 41 militares na prontidão (4 a menos que o declarado).';
+  e.data['v.f1c.cond.r'] = 'Não verificado'; e.data['v.f1c.cond.o'] = 'Bloco administrativo fechado para reforma no dia da visita.';
+  deriveF2(e); e.f2 = {iniciado: ago(0.1)};
+  e.log = [[14, 'F1 iniciado pela unidade'], [10, 'F1 concluído e enviado ao batalhão — declaração de Capitão Exemplo Serra'], [6, 'Validação do Batalhão: Homologado sem alterações (Ten-Cel Exemplo Serra — Comandante do Batalhão) — encaminhado à comissão'], [0.1, 'Validação in loco iniciada pela comissão']].map(([d, t]) => ({at: ago(d), t}));
+  return [a, b, c, e];
 }
 
 
@@ -811,7 +823,7 @@ function renderPainel() {
   const ET = ['Aguardando o F1', 'F1 em preenchimento', 'Validação do batalhão', 'Aguardando inspeção (F2)', 'Inspeção em andamento', 'Concluído'];
   const vis_ = rows.filter(({u, e}) => { const d = u.data, q = filt.q.toLowerCase(); return (!q || [d['f1a.codigo'], d['f1a.sigla'], d['f1a.unidade'], d['f1a.municipio'], d['f1a.batalhao']].join(' ').toLowerCase().includes(q)) && (!filt.com || d['f1a.comando'] === filt.com) && (!filt.bat || d['f1a.batalhao'] === filt.bat) && (!filt.reg || d['f1a.regiao'] === filt.reg) && (!filt.et || e.lab === filt.et); });
   const cnt = l => rows.filter(r => r.e.lab === l).length;
-  app.innerHTML = `<div class="uhead"><div><h1>Quadro dos quartéis</h1><p>Acompanhamento automático de cada quartel nas quatro etapas: Formulário 1 (unidade) → Validação do Batalhão → Formulário 2 (comissão, in loco) → Concluído. Os percentuais mudam enquanto as pessoas preenchem.${S.sample ? ' <b>As 41 companhias vêm do cadastro do SABM; EX-001 a EX-003 são exemplos fictícios.</b>' : ''}</p></div>
+  app.innerHTML = `<div class="uhead"><div><h1>Quadro dos quartéis</h1><p>Acompanhamento automático de cada quartel nas quatro etapas: Formulário 1 (unidade) → Validação do Batalhão → Formulário 2 (comissão, in loco) → Concluído. Os percentuais mudam enquanto as pessoas preenchem.${S.sample ? ' <b>As 41 companhias vêm do cadastro do SABM; EX-001 a EX-004 são exemplos fictícios.</b>' : ''}</p></div>
     <div class="tools"><button class="btn" id="addU">Cadastrar quartel</button></div></div>
   <div class="kpis"><div class="kpi"><b>${rows.length}</b><span>quartéis no levantamento</span></div>${ET.map(l => `<div class="kpi" style="cursor:pointer" data-et="${esc(l)}"><b>${cnt(l)}</b><span>${esc(l)}</span></div>`).join('')}</div>
   <div class="board"><div class="tools" style="padding:12px 14px;margin:0;border-bottom:1px solid var(--line);flex-wrap:wrap">
@@ -1289,7 +1301,7 @@ function syncCad(s) {
 }
 function fixUnits(s) { s.units.forEach(u => { u.edits = u.edits || []; u.log = u.log || []; u.data = u.data || {}; u.f1 = u.f1 || {}; u.vb = u.vb || {}; u.f2 = u.f2 || {}; }); }
 function start() {
-  S = load(); applyDefs(S.defs); setRole(S.role || 'admin'); const nCad = syncCad(S); if (!S.savedAt || nCad) persist();
+  S = load(); applyDefs(S.defs); setRole(S.role || 'admin'); const nCad = syncCad(S); let nEx = 0; if (S.sample && !S.units.some(u => u.data['f1a.codigo'] === 'EX-004')) { const ex = sampleUnits().find(u => u.data['f1a.codigo'] === 'EX-004'); fixUnits({units: [ex]}); S.units.splice(Math.min(3, S.units.length), 0, ex); nEx = 1; } if (!S.savedAt || nCad || nEx) persist();
   if (STANDALONE) evalBar();
   saveInfo();
   $('#roleSel').onchange = e => { clearTimeout(refreshNav._t); setRole(e.target.value); persist(); const t = FORM ? 'inicio' : 'painel'; if (location.hash.slice(1) === t) route(); else location.hash = t; };
